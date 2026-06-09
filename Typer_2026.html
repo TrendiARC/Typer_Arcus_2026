@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Typer biurowy ARCUS – MŚ 2026</title>
+<link rel="icon" type="image/png" href="WC_2026.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --green: #0b7a3b;
+            --green-dark: #055026;
+            --white: #f5f5f5;
+            --accent: #f2b705;
+            --accent2: #e53935;
+            --bg: #02110a;
+            --card: rgba(0,0,0,0.65);
+            --border: rgba(255,255,255,0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0f9b4c 0, #02110a 55%, #000 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+	    justify-content: center;
+        }
+
+        .pitch {
+            position: relative;
+            width: min(1400px, 100vw - 20px);
+            margin: 20px auto;
+            padding: 16px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #0b7a3b 0, #055026 50%, #0b7a3b 100%);
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+        }
+
+       .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(6px);
+        }
+
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 4px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: .75rem;
+        }
+
+     	.btn-primary {
+    background: linear-gradient(135deg, #12ff6d, #0bb94a);
+    color: #02110a;
+    border: none;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 999px;
+    box-shadow: 0 0 12px rgba(0, 255, 120, 0.55);
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 18px rgba(0, 255, 120, 0.85);
+    transform: scale(1.03);
+}
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: var(--white);
+        }
+
+       #loginPanel input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.55);
+    color: white;
+    font-size: 0.9rem;
+    backdrop-filter: blur(6px);
+    transition: 0.2s;
+}
+#loginPanel h2 {
+    text-align: center;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: #12ff6d;
+    text-shadow: 0 0 8px rgba(0,255,120,0.4);
+}
+
+#loginPanel input:focus {
+    border-color: #12ff6d;
+    box-shadow: 0 0 10px rgba(0,255,120,0.4);
+}
+
+        .matches-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .8rem;
+        }
+
+        .matches-table th, .matches-table td {
+            padding: 6px 4px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .score-input {
+            width: 32px;
+            padding: 2px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.4);
+            background: rgba(0,0,0,0.5);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .team-flag {
+            width: 20px;
+            height: 14px;
+            border-radius: 2px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .status-badge {
+            font-size: .7rem;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+       .status-upcoming {
+    background: rgba(255,255,255,0.08);
+    border-color: #aaa;
+}
+
+.status-started {
+    background: rgba(255,193,7,0.25);
+    border-color: #fbc02d;
+    color: #ffe082;
+    font-weight: 700;
+}
+
+.status-finished {
+    background: rgba(76,175,80,0.25);
+    border-color: #81c784;
+    color: #b2ffb2;
+    font-weight: 700;
+}
+
+        .admin-row {
+            display: grid;
+            grid-template-columns: 1.6fr .6fr .6fr auto;
+            gap: 4px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .admin-row input, .admin-row select {
+            padding: 4px 6px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.4);
+            color: white;
+            font-size: .8rem;
+        }
+
+        .bracket-round {
+            min-width: 180px;
+            padding: 10px;
+        }
+
+        .bracket-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .bracket-match {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+
+        .bracket-team {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+
+        .bracket-winner {
+            font-weight: bold;
+            color: #f2b705;
+        }
+
+        /* Zwijanie sekcji */
+        .collapsed {
+            display: none;
+        }
+	.view-user-select {
+    		width: 100%;
+   		padding: 6px;
+    		border-radius: 8px;
+    		background-color: #0f8f3a; /* zielone tło */
+    		color: #ffffff;            /* biały tekst */
+   		border: 1px solid #0a6a2c; /* ciemniejsza zieleń */
+    		font-weight: 600;
+    		cursor: pointer;
+    		appearance: none;
+    		-webkit-appearance: none;
+    		-moz-appearance: none;
+	}
+
+		.view-user-select:focus {
+   		outline: 2px solid #12c24a;
+	}
+	.user-row {
+    		display: flex;
+    		gap: 16px;
+   	 	width: 100%;
+	}
+
+	.user-panel, .view-panel {
+   	 flex: 1;
+	}
+#loginPanel {
+     max-width: 340px;
+    width: 100%;
+    padding: 25px 28px;
+    border-radius: 22px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 25px rgba(0, 255, 120, 0.25);
+    margin: 0 auto;
+}
+.login-logo {
+    width: 120px;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+.wc-logo {
+    width: 180px;              /* możesz zmienić na większe/mniejsze */
+    position: absolute;
+    top: 120px;
+    left: 60px;
+    opacity: 0.95;
+}
+.wc-logo-right {
+    width: 180px;
+    position: absolute;
+    top: 120px;      /* ta sama wysokość co lewe */
+    right: 60px;     /* zamiast left */
+    opacity: 0.95;
+}
+.mascot-img {
+    width: 300px;          /* możesz zmienić */
+    display: block;
+    margin: 20px auto 0;   /* odstęp od logowania */
+    opacity: 0.95;
+}
+.pitch-lines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.08) 0px,
+            rgba(255,255,255,0.08) 2px,
+            transparent 2px,
+            transparent 80px
+        );
+    animation: moveLines 6s linear infinite;
+    opacity: 0.25;
+    filter: blur(1px);
+}
+
+@keyframes moveLines {
+    0% { background-position-y: 0; }
+    100% { background-position-y: 80px; }
+}
+.stadium-lights {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle at 50% -20%,
+        rgba(255,255,255,0.25) 0%,
+        rgba(255,255,255,0.05) 35%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    animation: lightsMove 8s ease-in-out infinite alternate;
+    opacity: 0.45;
+    filter: blur(12px);
+}
+
+@keyframes lightsMove {
+    0% {
+        background-position: 50% -20%;
+    }
+    50% {
+        background-position: 20% 10%;
+    }
+    100% {
+        background-position: 80% 0%;
+    }
+}
+.login-animation {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease-out;
+}
+
+.login-animation.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.player-kick {
+    width: 320px;
+    animation: kickZoom 1.2s ease-out forwards;
+}
+
+@keyframes kickZoom {
+    0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+    40% { transform: scale(1.05) translateY(0); opacity: 1; }
+    100% { transform: scale(1.3) translateY(-20px); opacity: 0; }
+}
+</div> <!-- koniec loginPanel -->
+.points-10 {
+    color: #00ff88;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(0,255,120,0.6);
+}
+
+.points-3 {
+    color: #f2d024;
+    font-weight: 600;
+    text-shadow: 0 0 4px rgba(255,200,0,0.5);
+}
+
+.points-1 {
+    color: #4db8ff;
+    font-weight: 600;
+    text-shadow: 0 0 4px rgba(80,160,255,0.5);
+}
+
+.points-0 {
+    color: #cccccc;
+    opacity: 0.6;
+}
+/* TOP 3 W RANKINGU – CAŁY WIERSZ */
+.medal {
+    font-size: 1.3rem;
+    margin-right: 6px;
+}
+tr.rank-1 td {
+    color: #ffd700; /* złoto */
+    font-weight: 900;
+    font-size: 1.05rem;
+    text-shadow: 0 0 6px rgba(255,215,0,0.6);
+}
+
+tr.rank-2 td {
+    color: #c0c0c0; /* srebro */
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-shadow: 0 0 6px rgba(192,192,192,0.5);
+}
+
+tr.rank-3 td {
+    color: #cd7f32; /* brąz */
+    font-weight: 800;
+    font-size: 0.80rem;
+    text-shadow: 0 0 6px rgba(205,127,50,0.5);
+}
+.btn-edit {
+    background: #12ff6d;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-right: 4px;
+}
+
+.btn-delete {
+    background: #ff3b3b;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+    </style>
+</head>
+
+<body>
+<div class="pitch-lines"></div>
+<div class="stadium-lights"></div>
+<div class="pitch">
+    <header>
+        <h1>Typer biurowy – MŚ 2026</h1>
+        <div>USA • Kanada • Meksyk</div>
+    </header>
+<img src="WC_2026.png" class="wc-logo">
+<img src="WC_2026.png" class="wc-logo-right">
+    <div id="loginPanel" class="card" style="max-width:300px; margin-bottom:20px;">
+        <h2>Logowanie</h2>
+	<img src="Arcus_logo-copy.png" class="login-logo">
+        <input id="loginInput" type="text" placeholder="Login">
+        <div style="position:relative;">
+    <input id="passwordInput" type="password" placeholder="Hasło">
+    <span id="togglePassword"
+          style="position:absolute; right:10px; top:38%; transform:translateY(-50%);
+                 cursor:pointer; font-size:1.1rem; color:#12ff6d;">
+        👁
+    </span>
+</div>
+        <button id="loginBtn" class="btn btn-primary" style="width:100%;">Zaloguj</button>
+        <p id="loginError" style="color:#ff8080; display:none; margin-top:6px;">Nieprawidłowy login lub hasło</p>
+    </div>
+
+</div>
+<div id="loginAnimation" class="login-animation">
+    <img src="player_kick.gif" class="player-kick">
+</div> <!-- koniec loginPanel -->
+
+<img src="maskotki.png" class="mascot-img">
+
+    <div id="app" style="display:none;">
+<div class="layout">
+
+    <div class="user-row">
+        <section class="card user-panel">
+                <h2>Użytkownik</h2>
+                <p>Zalogowany jako: <strong id="currentUserName"></strong></p>
+
+                <button id="logoutBtn" class="btn btn-ghost" style="width:100%; margin-top:10px;">
+                    Wyloguj
+                </button>
+
+                <h3 style="margin-top:15px; font-size:0.85rem;">Podgląd użytkownika</h3>
+                <select id="viewUserSelect" class="view-user-select">
+                </select>
+
+                <button id="adminLoginToggle" class="btn btn-ghost" style="width:100%; margin-top:10px;">
+                    Panel administratora
+                </button>
+
+                <div id="adminLoginBox" class="card" style="margin-top:12px; display:none;">
+                    <h2>Logowanie admina</h2>
+                    <input id="adminLoginInput" type="text" placeholder="Login admina">
+                    <div style="position:relative;">
+    <input id="adminPasswordInput" type="password" placeholder="Hasło admina">
+    <span id="toggleAdminPassword"
+          style="position:absolute; right:10px; top:50%; transform:translateY(-50%);
+                 cursor:pointer; font-size:1.1rem; color:#12ff6d;">
+        👁
+    </span>
+</div>
+                    <button id="adminLoginBtn" class="btn btn-primary" style="width:100%;">Zaloguj</button>
+                    <p id="adminLoginError" style="color:#ff8080; display:none; margin-top:6px;">
+                        Nieprawidłowy login lub hasło
+                    </p>
+                </div>
+            </section>
+    
+    </div>
+            <section class="card">
+                <h2>Mecze grupowe</h2>
+
+                <div style="overflow-x:auto; max-height:320px;">
+                    <table class="matches-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Data</th>
+                                <th>Gosp.</th>
+                                <th></th>
+                                <th>Gość</th>
+				<th></th>
+                                <th>Typ</th>
+                                <th>Wynik</th>
+                                <th>Punkty</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matchesBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- FAZA PUCHAROWA Z ROZWIJANIEM -->
+                <h2 id="toggleKO" style="margin-top:25px; cursor:pointer;">Faza pucharowa ▼</h2>
+                <div id="koSection">
+
+                    <div id="knockoutContainer" style="overflow-x:auto; max-height:320px;">
+                        <table class="matches-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Runda</th>
+                                    <th>Data</th>
+                                    <th>Gosp.</th>
+                                    <th></th>
+                                    <th>Gość</th>
+				<th></th>
+                                    <th>Typ</th>
+                                    <th>Wynik</th>
+                                    <th>Punkty</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="knockoutBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- BRACKET Z ROZWIJANIEM -->
+                <h2 id="toggleBracket" style="margin-top:25px; cursor:pointer;">Drzewko turniejowe ▼</h2>
+                <div id="bracketSection">
+                    <div id="bracket" style="display:flex; gap:20px; overflow-x:auto; padding:10px 0;"></div>
+                </div>
+
+                <h2 style="margin-top:20px;">Ranking</h2>
+                <div style="overflow-x:auto; max-height:220px;">
+                    <table class="matches-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Użytkownik</th>
+                                <th>Punkty</th>
+                                <th>Dokładne</th>
+                                <th>Rozstrzygnięcia</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="adminPanel" class="card" style="margin-top:20px; display:none;">
+                    <h2>Panel administratora</h2>
+			<button id="adminLogoutBtn" class="btn btn-ghost" style="width:100%; margin-bottom:10px;">
+			Wyloguj administratora
+			</button>
+                    <div class="admin-row">
+                        <select id="adminMatchSelect"></select>
+                        <input id="adminHomeScore" type="number" min="0" placeholder="Gosp.">
+                        <input id="adminAwayScore" type="number" min="0" placeholder="Gość">
+                        <button id="adminSaveResult" class="btn btn-primary">Zapisz</button>
+                    </div>
+
+                    <h3 style="margin-top:20px;">Ustawienia fazy pucharowej</h3>
+
+                    <div class="admin-row">
+                        <select id="koRoundSelect">
+                            <option value="1/16">1/16 finału</option>
+                            <option value="1/8">1/8 finału</option>
+                            <option value="1/4">Ćwierćfinał</option>
+                            <option value="1/2">Półfinał</option>
+                            <option value="Finał">Finał</option>
+                        </select>
+                        <input id="koDate" type="datetime-local">
+                    </div>
+
+                    <div class="admin-row">
+                        <input id="koHomeTeam" type="text" placeholder="Gospodarz">
+                        <input id="koHomeCode" type="text" placeholder="Kod (np. ar)">
+                    </div>
+
+                    <div class="admin-row">
+                        <input id="koAwayTeam" type="text" placeholder="Gość">
+                        <input id="koAwayCode" type="text" placeholder="Kod (np. fr)">
+                    </div>
+
+                    <div class="admin-row">
+                        <input id="koHomeScore" type="number" min="0" placeholder="Gosp.">
+                        <input id="koAwayScore" type="number" min="0" placeholder="Gość">
+                        <button id="koAddMatch" class="btn btn-primary">Dodaj / Zapisz</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<script>
+// =========================
+// UŻYTKOWNICY + LOGINY + HASŁA
+// =========================
+
+const userAccounts = {
+    "damian":      { id: 1, password: "damian47" },
+    "agnieszka":   { id: 2, password: "agnieszka82" },
+    "grzegorz":    { id: 3, password: "grzegorz15" },
+    "jakub":       { id: 4, password: "jakub63" },
+    "magda":       { id: 5, password: "magda04" },
+    "sebastian":   { id: 6, password: "sebastian91" },
+    "adrian":      { id: 7, password: "adrian58" },
+    "julia":       { id: 8, password: "julia29" },
+    "krzysztof":   { id: 9, password: "krzysztof73" },
+    "tomek":       { id: 10, password: "tomek66" }
+};
+
+const users = [
+    { id: 1, name: "Damian" },
+    { id: 2, name: "Agnieszka" },
+    { id: 3, name: "Grzegorz" },
+    { id: 4, name: "Jakub" },
+    { id: 5, name: "Magda" },
+    { id: 6, name: "Sebastian" },
+    { id: 7, name: "Adrian" },
+    { id: 8, name: "Julia" },
+    { id: 9, name: "Krzysztof" },
+    { id: 10, name: "Tomek" }
+];
+
+// =========================
+// ADMIN
+// =========================
+
+const ADMIN_LOGIN = "admin";
+const ADMIN_PASSWORD = "2021!";
+let isAdminLogged = false;
+
+// =========================
+// LOCAL STORAGE
+// =========================
+
+const STORAGE_KEY = "typer_ms2026_v3";
+
+function loadData() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { predictions: {}, results: {}, knockoutMatches: [] };
+    try { return JSON.parse(raw); } 
+    catch { return { predictions: {}, results: {}, knockoutMatches: [] }; }
+}
+
+function saveData() {
+    dataStore.knockoutMatches = knockoutMatches;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dataStore));
+}
+
+let dataStore = loadData();
+let currentUserId = null;
+let viewUserId = null;
+
+// =========================
+// PEŁNA LISTA 72 MECZÓW MŚ 2026
+// =========================
+
+const matches = [
+    { id: 1, date: "2026-06-11 21:00", homeTeam: "Meksyk", homeCode: "mx", awayTeam: "RPA", awayCode: "za" },
+    { id: 2, date: "2026-06-12 04:00", homeTeam: "Korea Południowa", homeCode: "kr", awayTeam: "Czechy", awayCode: "cz" },
+    { id: 3, date: "2026-06-12 21:00", homeTeam: "Kanada", homeCode: "ca", awayTeam: "Bośnia i Hercegowina", awayCode: "ba" },
+    { id: 4, date: "2026-06-13 03:00", homeTeam: "USA", homeCode: "us", awayTeam: "Paragwaj", awayCode: "py" },
+    { id: 5, date: "2026-06-13 21:00", homeTeam: "Katar", homeCode: "qa", awayTeam: "Szwajcaria", awayCode: "ch" },
+    { id: 6, date: "2026-06-14 00:00", homeTeam: "Brazylia", homeCode: "br", awayTeam: "Maroko", awayCode: "ma" },
+    { id: 7, date: "2026-06-14 03:00", homeTeam: "Haiti", homeCode: "ht", awayTeam: "Szkocja", awayCode: "gb-sct" },
+    { id: 8, date: "2026-06-14 06:00", homeTeam: "Australia", homeCode: "au", awayTeam: "Turcja", awayCode: "tr" },
+    { id: 9, date: "2026-06-14 19:00", homeTeam: "Niemcy", homeCode: "de", awayTeam: "Curacao", awayCode: "cw" },
+    { id: 10, date: "2026-06-14 22:00", homeTeam: "Holandia", homeCode: "nl", awayTeam: "Japonia", awayCode: "jp" },
+    { id: 11, date: "2026-06-15 01:00", homeTeam: "Wybrzeże Kości Słoniowej", homeCode: "ci", awayTeam: "Ekwador", awayCode: "ec" },
+    { id: 12, date: "2026-06-15 04:00", homeTeam: "Szwecja", homeCode: "se", awayTeam: "Tunezja", awayCode: "tn" },
+    { id: 13, date: "2026-06-15 18:00", homeTeam: "Hiszpania", homeCode: "es", awayTeam: "Republika Zielonego Przylądka", awayCode: "cv" },
+    { id: 14, date: "2026-06-15 21:00", homeTeam: "Belgia", homeCode: "be", awayTeam: "Egipt", awayCode: "eg" },
+    { id: 15, date: "2026-06-16 00:00", homeTeam: "Arabia Saudyjska", homeCode: "sa", awayTeam: "Urugwaj", awayCode: "uy" },
+    { id: 16, date: "2026-06-16 03:00", homeTeam: "Iran", homeCode: "ir", awayTeam: "Nowa Zelandia", awayCode: "nz" },
+    { id: 17, date: "2026-06-16 21:00", homeTeam: "Francja", homeCode: "fr", awayTeam: "Senegal", awayCode: "sn" },
+    { id: 18, date: "2026-06-17 00:00", homeTeam: "Irak", homeCode: "iq", awayTeam: "Norwegia", awayCode: "no" },
+    { id: 19, date: "2026-06-17 03:00", homeTeam: "Argentyna", homeCode: "ar", awayTeam: "Algieria", awayCode: "dz" },
+    { id: 20, date: "2026-06-17 06:00", homeTeam: "Austria", homeCode: "at", awayTeam: "Jordania", awayCode: "jo" },
+    { id: 21, date: "2026-06-17 19:00", homeTeam: "Portugalia", homeCode: "pt", awayTeam: "DR Konga", awayCode: "cd" },
+    { id: 22, date: "2026-06-17 22:00", homeTeam: "Anglia", homeCode: "gb-eng", awayTeam: "Chorwacja", awayCode: "hr" },
+    { id: 23, date: "2026-06-18 01:00", homeTeam: "Ghana", homeCode: "gh", awayTeam: "Panama", awayCode: "pa" },
+    { id: 24, date: "2026-06-18 04:00", homeTeam: "Uzbekistan", homeCode: "uz", awayTeam: "Kolumbia", awayCode: "co" },
+    { id: 25, date: "2026-06-18 18:00", homeTeam: "Czechy", homeCode: "cz", awayTeam: "RPA", awayCode: "za" },
+    { id: 26, date: "2026-06-18 21:00", homeTeam: "Szwajcaria", homeCode: "ch", awayTeam: "Bośnia i Hercegowina", awayCode: "ba" },
+    { id: 27, date: "2026-06-19 00:00", homeTeam: "Kanada", homeCode: "ca", awayTeam: "Katar", awayCode: "qa" },
+    { id: 28, date: "2026-06-19 03:00", homeTeam: "Meksyk", homeCode: "mx", awayTeam: "Korea Południowa", awayCode: "kr" },
+    { id: 29, date: "2026-06-19 21:00", homeTeam: "USA", homeCode: "us", awayTeam: "Australia", awayCode: "au" },
+    { id: 30, date: "2026-06-20 00:00", homeTeam: "Szkocja", homeCode: "gb-sct", awayTeam: "Maroko", awayCode: "ma" },
+    { id: 31, date: "2026-06-20 03:00", homeTeam: "Brazylia", homeCode: "br", awayTeam: "Haiti", awayCode: "ht" },
+    { id: 32, date: "2026-06-20 05:00", homeTeam: "Turcja", homeCode: "tr", awayTeam: "Paragwaj", awayCode: "py" },
+    { id: 33, date: "2026-06-20 19:00", homeTeam: "Holandia", homeCode: "nl", awayTeam: "Szwecja", awayCode: "se" },
+    { id: 34, date: "2026-06-20 22:00", homeTeam: "Niemcy", homeCode: "de", awayTeam: "WKS", awayCode: "ci" },
+    { id: 35, date: "2026-06-21 02:00", homeTeam: "Ekwador", homeCode: "ec", awayTeam: "Curacao", awayCode: "cw" },
+    { id: 36, date: "2026-06-21 06:00", homeTeam: "Tunezja", homeCode: "tn", awayTeam: "Japonia", awayCode: "jp" },
+    { id: 37, date: "2026-06-21 18:00", homeTeam: "Hiszpania", homeCode: "es", awayTeam: "Arabia Saudyjska", awayCode: "sa" },
+    { id: 38, date: "2026-06-21 21:00", homeTeam: "Belgia", homeCode: "be", awayTeam: "Iran", awayCode: "ir" },
+    { id: 39, date: "2026-06-22 00:00", homeTeam: "Urugwaj", homeCode: "uy", awayTeam: "Republika Zielonego Przylądka", awayCode: "cv" },
+    { id: 40, date: "2026-06-22 03:00", homeTeam: "Nowa Zelandia", homeCode: "nz", awayTeam: "Egipt", awayCode: "eg" },
+    { id: 41, date: "2026-06-22 19:00", homeTeam: "Argentyna", homeCode: "ar", awayTeam: "Austria", awayCode: "at" },
+    { id: 42, date: "2026-06-22 23:00", homeTeam: "Francja", homeCode: "fr", awayTeam: "Irak", awayCode: "iq" },
+    { id: 43, date: "2026-06-23 02:00", homeTeam: "Norwegia", homeCode: "no", awayTeam: "Senegal", awayCode: "sn" },
+    { id: 44, date: "2026-06-23 05:00", homeTeam: "Jordania", homeCode: "jo", awayTeam: "Algieria", awayCode: "dz" },
+    { id: 45, date: "2026-06-23 19:00", homeTeam: "Portugalia", homeCode: "pt", awayTeam: "Uzbekistan", awayCode: "uz" },
+    { id: 46, date: "2026-06-23 22:00", homeTeam: "Anglia", homeCode: "gb-eng", awayTeam: "Ghana", awayCode: "gh" },
+    { id: 47, date: "2026-06-24 01:00", homeTeam: "Panama", homeCode: "pa", awayTeam: "Chorwacja", awayCode: "hr" },
+    { id: 48, date: "2026-06-24 04:00", homeTeam: "Kolumbia", homeCode: "co", awayTeam: "DR Konga", awayCode: "cd" },
+    { id: 49, date: "2026-06-24 21:00", homeTeam: "Szwajcaria", homeCode: "ch", awayTeam: "Kanada", awayCode: "ca" },
+    { id: 50, date: "2026-06-24 21:00", homeTeam: "Bośnia i Hercegowina", homeCode: "ba", awayTeam: "Katar", awayCode: "qa" },
+    { id: 51, date: "2026-06-25 00:00", homeTeam: "Maroko", homeCode: "ma", awayTeam: "Haiti", awayCode: "ht" },
+    { id: 52, date: "2026-06-25 00:00", homeTeam: "Szkocja", homeCode: "gb-sct", awayTeam: "Brazylia", awayCode: "br" },
+    { id: 53, date: "2026-06-25 03:00", homeTeam: "RPA", homeCode: "za", awayTeam: "Korea Południowa", awayCode: "kr" },
+    { id: 54, date: "2026-06-25 03:00", homeTeam: "Czechy", homeCode: "cz", awayTeam: "Meksyk", awayCode: "mx" },
+    { id: 55, date: "2026-06-25 22:00", homeTeam: "Curacao", homeCode: "cw", awayTeam: "WKS", awayCode: "ci" },
+    { id: 56, date: "2026-06-25 22:00", homeTeam: "Ekwador", homeCode: "ec", awayTeam: "Niemcy", awayCode: "de" },
+    { id: 57, date: "2026-06-26 01:00", homeTeam: "Japonia", homeCode: "jp", awayTeam: "Szwecja", awayCode: "se" },
+    { id: 58, date: "2026-06-26 01:00", homeTeam: "Tunezja", homeCode: "tn", awayTeam: "Holandia", awayCode: "nl" },
+    { id: 59, date: "2026-06-26 04:00", homeTeam: "Paragwaj", homeCode: "py", awayTeam: "Australia", awayCode: "au" },
+    { id: 60, date: "2026-06-26 04:00", homeTeam: "Turcja", homeCode: "tr", awayTeam: "USA", awayCode: "us" },
+    { id: 61, date: "2026-06-26 21:00", homeTeam: "Norwegia", homeCode: "no", awayTeam: "Francja", awayCode: "fr" },
+    { id: 62, date: "2026-06-26 21:00", homeTeam: "Senegal", homeCode: "sn", awayTeam: "Irak", awayCode: "iq" },
+    { id: 63, date: "2026-06-27 02:00", homeTeam: "Republika Zielonego Przylądka", homeCode: "cv", awayTeam: "Arabia Saudyjska", awayCode: "sa" },
+    { id: 64, date: "2026-06-27 02:00", homeTeam: "Urugwaj", homeCode: "uy", awayTeam: "Hiszpania", awayCode: "es" },
+    { id: 65, date: "2026-06-27 05:00", homeTeam: "Egipt", homeCode: "eg", awayTeam: "Iran", awayCode: "ir" },
+    { id: 66, date: "2026-06-27 05:00", homeTeam: "Nowa Zelandia", homeCode: "nz", awayTeam: "Belgia", awayCode: "be" },
+    { id: 67, date: "2026-06-27 23:00", homeTeam: "Chorwacja", homeCode: "hr", awayTeam: "Ghana", awayCode: "gh" },
+    { id: 68, date: "2026-06-27 23:00", homeTeam: "Panama", homeCode: "pa", awayTeam: "Anglia", awayCode: "gb-eng" },
+    { id: 69, date: "2026-06-28 01:30", homeTeam: "DR Konga", homeCode: "cd", awayTeam: "Uzbekistan", awayCode: "uz" },
+    { id: 70, date: "2026-06-28 01:30", homeTeam: "Kolumbia", homeCode: "co", awayTeam: "Portugalia", awayCode: "pt" },
+    { id: 71, date: "2026-06-28 04:00", homeTeam: "Algieria", homeCode: "dz", awayTeam: "Austria", awayCode: "at" },
+    { id: 72, date: "2026-06-28 04:00", homeTeam: "Jordania", homeCode: "jo", awayTeam: "Argentyna", awayCode: "ar" }
+];
+
+// =========================
+// FAZA PUCHAROWA — DANE
+// =========================
+
+let knockoutMatches = dataStore.knockoutMatches || [];
+
+// =========================
+// STRUKTURA DRABINKI KO
+// =========================
+
+const knockoutStructure = {
+    "1/16": { next: "1/8", size: 16 },
+    "1/8":  { next: "1/4", size: 8 },
+    "1/4":  { next: "1/2", size: 4 },
+    "1/2":  { next: "Finał", size: 2 },
+    "Finał": { next: null, size: 1 }
+};
+function editKOMatch(id) {
+    if (!isAdminLogged) return alert("Brak uprawnień administratora");
+
+    const m = knockoutMatches.find(x => x.id === id);
+    if (!m) return;
+
+    const newDate = prompt("Nowa data (YYYY-MM-DD HH:MM):", m.date);
+    if (!newDate) return;
+
+    const newHome = prompt("Nowy gospodarz:", m.homeTeam);
+    if (!newHome) return;
+
+    const newAway = prompt("Nowy gość:", m.awayTeam);
+    if (!newAway) return;
+
+    m.date = newDate;
+    m.homeTeam = newHome;
+    m.awayTeam = newAway;
+
+    saveData();
+    renderKnockout();
+    renderBracket();
+}
+function deleteKOMatch(id) {
+    if (!isAdminLogged) return alert("Brak uprawnień administratora");
+    if (!confirm("Usunąć mecz fazy pucharowej?")) return;
+
+    // usuń KO mecz
+    knockoutMatches = knockoutMatches.filter(m => m.id !== id);
+
+    // usuń wynik
+    delete dataStore.results[id];
+
+    // usuń typy użytkowników
+    Object.values(dataStore.predictions).forEach(p => {
+        delete p[id];
+    });
+
+    saveData();
+    renderKnockout();
+    renderBracket();
+    renderRanking();
+}
+
+// =========================
+// ELEMENTY PODGLĄDU
+// =========================
+
+const viewUserSelect = document.getElementById("viewUserSelect");
+
+// =========================
+// LOGOWANIE UŻYTKOWNIKA
+// =========================
+
+document.getElementById("loginBtn").addEventListener("click", () => {
+    const login = document.getElementById("loginInput").value.trim().toLowerCase();
+    const pass = document.getElementById("passwordInput").value.trim();
+
+    if (!userAccounts[login] || userAccounts[login].password !== pass) {
+        document.getElementById("loginError").style.display = "block";
+        return;
+    }
+
+    // ANIMACJA START
+    const anim = document.getElementById("loginAnimation");
+    anim.classList.add("active");
+
+    // Po 1.2 sek przejście do aplikacji
+    setTimeout(() => {
+        currentUserId = userAccounts[login].id;
+        viewUserId = currentUserId;
+
+        document.getElementById("currentUserName").textContent =
+            users.find(u => u.id === currentUserId).name;
+
+        document.getElementById("loginPanel").style.display = "none";
+        document.getElementById("app").style.display = "block";
+
+        renderUserViewList();
+        viewUserSelect.value = String(viewUserId);
+
+        renderMatches();
+        renderKnockout();
+        renderBracket();
+        renderRanking();
+
+        anim.classList.remove("active");
+    }, 1200);
+});
+// ⬇️ W TYM MIEJSCU WKLEJASZ KOD ENTER
+// Logowanie po naciśnięciu ENTER
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        const loginPanelVisible = document.getElementById("loginPanel").style.display !== "none";
+        const adminPanelVisible = document.getElementById("adminLoginBox").style.display !== "none";
+
+        if (loginPanelVisible && !adminPanelVisible) {
+            document.getElementById("loginBtn").click();
+        }
+
+        if (adminPanelVisible) {
+            document.getElementById("adminLoginBtn").click();
+        }
+    }
+});
+// PODGLĄD HASŁA – użytkownik
+document.getElementById("togglePassword").addEventListener("click", () => {
+    const input = document.getElementById("passwordInput");
+    input.type = input.type === "password" ? "text" : "password";
+});
+
+// PODGLĄD HASŁA – admin
+document.getElementById("toggleAdminPassword").addEventListener("click", () => {
+    const input = document.getElementById("adminPasswordInput");
+    input.type = input.type === "password" ? "text" : "password";
+});
+
+// =========================
+// WYLOGOWANIE
+// =========================
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    currentUserId = null;
+    isAdminLogged = false;
+
+    document.getElementById("app").style.display = "none";
+    document.getElementById("loginPanel").style.display = "block";
+
+    document.getElementById("loginInput").value = "";
+    document.getElementById("passwordInput").value = "";
+});
+
+// =========================
+// LISTA UŻYTKOWNIKÓW DO PODGLĄDU
+// =========================
+
+function renderUserViewList() {
+    viewUserSelect.innerHTML = "";
+    users.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u.id;
+        opt.textContent = u.name;
+        viewUserSelect.appendChild(opt);
+    });
+}
+
+viewUserSelect.addEventListener("change", () => {
+    viewUserId = parseInt(viewUserSelect.value);
+    renderMatches();
+    renderKnockout();
+    renderBracket();
+});
+
+// =========================
+// FORMATOWANIE DATY
+// =========================
+
+function formatDate(dateStr) {
+    if (!dateStr) return "—";
+    if (dateStr.includes("T")) {
+        const [d, t] = dateStr.split("T");
+        const [y, m, dd] = d.split("-");
+        return `${dd}.${m}.${y} ${t}`;
+    }
+    const [d, t] = dateStr.split(" ");
+    const [y, m, dd] = d.split("-");
+    return `${dd}.${m}.${y} ${t}`;
+}
+
+// =========================
+// SYSTEM PUNKTÓW
+// =========================
+
+function calculatePoints(pred, res) {
+    if (!pred || !res) return 0;
+    if (pred.home == null || pred.away == null) return 0;
+
+    const predHome = pred.home;
+    const predAway = pred.away;
+    const resHome = res.home;
+    const resAway = res.away;
+
+    // 1) Dokładny wynik → 10 pkt
+    if (predHome === resHome && predAway === resAway) {
+        return 10;
+    }
+
+    let points = 0;
+
+    // 2) Poprawne rozstrzygnięcie (1/X/2) → 3 pkt
+    const predOutcome = predHome === predAway ? "X" : (predHome > predAway ? "1" : "2");
+    const resOutcome  = resHome === resAway ? "X" : (resHome > resAway ? "1" : "2");
+
+    if (predOutcome === resOutcome) {
+        points += 3;
+    }
+
+    // 3) Poprawna suma goli → 1 pkt
+    const predSum = predHome + predAway;
+    const resSum  = resHome + resAway;
+
+    if (predSum === resSum) {
+        points += 1;
+    }
+
+    return points;
+}
+
+// =========================
+// RENDEROWANIE MECZÓW GRUPOWYCH
+// =========================
+
+function renderMatches() {
+    const tbody = document.getElementById("matchesBody");
+   const roundOrder = {
+    "1/16": 1,
+    "1/8": 2,
+    "1/4": 3,
+    "1/2": 4,
+    "Finał": 5
+};
+
+knockoutMatches.sort((a, b) => {
+    return roundOrder[a.round] - roundOrder[b.round];
+});
+ tbody.innerHTML = "";
+
+    matches.forEach((match, index) => {
+        const tr = document.createElement("tr");
+
+        const myPred = (dataStore.predictions[currentUserId] || {})[match.id] || { home: null, away: null };
+        const viewPred = (dataStore.predictions[viewUserId] || {})[match.id] || null;
+        const result = dataStore.results[match.id] || null;
+
+        const matchStart = new Date(match.date).getTime();
+        const now = Date.now();
+
+        const isStarted = now >= matchStart;
+        const isFinished = result && result.home != null && result.away != null;
+
+        let statusText = "Przyszły";
+        let statusClass = "status-upcoming";
+
+        if (isStarted && !isFinished) {
+            statusText = "W trakcie";
+            statusClass = "status-started";
+        }
+        if (isFinished) {
+            statusText = "Zakończony";
+            statusClass = "status-finished";
+        }
+
+tr.innerHTML = `
+<td>${index + 1}</td>
+<td>${formatDate(match.date)}</td>
+
+<td>${match.homeTeam}</td>
+<td>
+    <img class="team-flag" 
+         src="https://flagcdn.com/20x15/${match.homeCode}.png">
+</td>
+
+<td>${match.awayTeam}</td>
+<td>
+    <img class="team-flag" 
+         src="https://flagcdn.com/20x15/${match.awayCode}.png">
+</td>
+`;
+
+        const tdPred = document.createElement("td");
+        const tdRes = document.createElement("td");
+        const tdPts = document.createElement("td");
+
+        if (!isStarted) {
+            if (viewUserId === currentUserId) {
+                const inH = document.createElement("input");
+                const inA = document.createElement("input");
+
+                inH.type = "number";
+                inA.type = "number";
+                inH.min = 0;
+                inA.min = 0;
+
+                inH.className = "score-input";
+                inA.className = "score-input";
+
+                inH.value = myPred.home ?? "";
+                inA.value = myPred.away ?? "";
+
+                inH.addEventListener("change", () => {
+                    const v = inH.value === "" ? null : parseInt(inH.value);
+                    if (!dataStore.predictions[currentUserId]) dataStore.predictions[currentUserId] = {};
+                    if (!dataStore.predictions[currentUserId][match.id]) dataStore.predictions[currentUserId][match.id] = { home: null, away: null };
+                    dataStore.predictions[currentUserId][match.id].home = v;
+                    saveData();
+                    renderMatches();
+                    renderRanking();
+                });
+
+                inA.addEventListener("change", () => {
+                    const v = inA.value === "" ? null : parseInt(inA.value);
+                    if (!dataStore.predictions[currentUserId]) dataStore.predictions[currentUserId] = {};
+                    if (!dataStore.predictions[currentUserId][match.id]) dataStore.predictions[currentUserId][match.id] = { home: null, away: null };
+                    dataStore.predictions[currentUserId][match.id].away = v;
+                    saveData();
+                    renderMatches();
+                    renderRanking();
+                });
+
+                tdPred.append(inH, document.createTextNode(" : "), inA);
+
+            } else {
+                tdPred.textContent = "—";
+            }
+
+            tdRes.textContent = "—";
+            tdPts.textContent = "—";
+        } else {
+            tdPred.textContent = viewPred ? `${viewPred.home}:${viewPred.away}` : "—";
+            tdRes.textContent = result ? `${result.home}:${result.away}` : "—";
+
+            if (viewPred && result) {
+                const pts = calculatePoints(viewPred, result);
+
+let cls = "points-0";
+if (pts === 10) cls = "points-10";
+else if (pts === 3) cls = "points-3";
+else if (pts === 1) cls = "points-1";
+
+tdPts.innerHTML = `<span class="${cls}">${pts}</span>`;
+            } else {
+                tdPts.textContent = "—";
+            }
+        }
+
+        tr.appendChild(tdPred);
+        tr.appendChild(tdRes);
+        tr.appendChild(tdPts);
+
+        const tdStatus = document.createElement("td");
+        tdStatus.innerHTML = `<span class="status-badge ${statusClass}">${statusText}</span>`;
+        tr.appendChild(tdStatus);
+
+        tbody.appendChild(tr);
+    });
+}
+
+// =========================
+// ZWYCIĘZCA MECZU KO
+// =========================
+
+function getWinner(match) {
+    if (!match.result) return null;
+    if (match.result.home > match.result.away) return { team: match.homeTeam, code: match.homeCode };
+    if (match.result.away > match.result.home) return { team: match.awayTeam, code: match.awayCode };
+    return null;
+}
+
+// =========================
+// RENDEROWANIE FAZY PUCHAROWEJ (Z POPRAWIONYMI FLAGAMI)
+// =========================
+
+function renderKnockout() {
+    const tbody = document.getElementById("knockoutBody");
+    tbody.innerHTML = "";
+
+    knockoutMatches.forEach((m, index) => {
+        const tr = document.createElement("tr");
+
+        const matchStart = m.date ? new Date(m.date).getTime() : Infinity;
+        const now = Date.now();
+        const isStarted = now >= matchStart;
+        const isFinished = m.result && m.result.home != null && m.result.away != null;
+
+        let statusText = "Przyszły";
+        let statusClass = "status-upcoming";
+
+        if (isStarted && !isFinished) {
+            statusText = "W trakcie";
+            statusClass = "status-started";
+        }
+        if (isFinished) {
+            statusText = "Zakończony";
+            statusClass = "status-finished";
+        }
+
+        const myPred = (dataStore.predictions[currentUserId] || {})[`KO_${m.id}`] || { home: null, away: null };
+        const viewPred = (dataStore.predictions[viewUserId] || {})[`KO_${m.id}`] || null;
+
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${m.round}</td>
+            <td>${m.date ? formatDate(m.date) : "—"}</td>
+            <td>${m.homeTeam || "—"}</td>
+            <td>
+                <img class="team-flag" 
+                     src="https://flagcdn.com/20x15/${(m.homeCode && m.homeCode.length > 0) ? m.homeCode : "xx"}.png">
+            </td>
+            <td>${m.awayTeam || "—"}</td>
+            <td>
+                <img class="team-flag" 
+                     src="https://flagcdn.com/20x15/${(m.awayCode && m.awayCode.length > 0) ? m.awayCode : "xx"}.png">
+            </td>
+ <!-- NOWA KOLUMNA TYLKO DLA ADMINA -->
+    ${isAdminLogged ? `
+        <td>
+            <button class="btn-edit" onclick="editKOMatch(${m.id})">✏️</button>
+            <button class="btn-delete" onclick="deleteKOMatch(${m.id})">🗑️</button>
+        </td>
+    ` : `<td></td>`}
+        `;
+
+        const tdPred = document.createElement("td");
+        const tdRes = document.createElement("td");
+        const tdPts = document.createElement("td");
+
+        if (!isStarted) {
+            if (viewUserId === currentUserId) {
+                const inH = document.createElement("input");
+                const inA = document.createElement("input");
+
+                inH.type = "number";
+                inA.type = "number";
+                inH.min = 0;
+                inA.min = 0;
+
+                inH.className = "score-input";
+                inA.className = "score-input";
+
+                inH.value = myPred.home ?? "";
+                inA.value = myPred.away ?? "";
+
+                inH.addEventListener("change", () => {
+                    const v = inH.value === "" ? null : parseInt(inH.value);
+                    if (!dataStore.predictions[currentUserId]) dataStore.predictions[currentUserId] = {};
+                    dataStore.predictions[currentUserId][`KO_${m.id}`] = dataStore.predictions[currentUserId][`KO_${m.id}`] || {};
+                    dataStore.predictions[currentUserId][`KO_${m.id}`].home = v;
+                    saveData();
+                    renderKnockout();
+                    renderRanking();
+                });
+
+                inA.addEventListener("change", () => {
+                    const v = inA.value === "" ? null : parseInt(inA.value);
+                    if (!dataStore.predictions[currentUserId]) dataStore.predictions[currentUserId] = {};
+                    dataStore.predictions[currentUserId][`KO_${m.id}`] = dataStore.predictions[currentUserId][`KO_${m.id}`] || {};
+                    dataStore.predictions[currentUserId][`KO_${m.id}`].away = v;
+                    saveData();
+                    renderKnockout();
+                    renderRanking();
+                });
+
+                tdPred.append(inH, document.createTextNode(" : "), inA);
+            } else {
+                tdPred.textContent = "—";
+            }
+
+            tdRes.textContent = "—";
+            tdPts.textContent = "—";
+        } else {
+            tdPred.textContent = viewPred ? `${viewPred.home}:${viewPred.away}` : "—";
+            tdRes.textContent = m.result ? `${m.result.home}:${m.result.away}` : "—";
+
+            if (viewPred && m.result) {
+                const pts = calculatePoints(viewPred, result);
+
+let cls = "points-0";
+if (pts === 10) cls = "points-10";
+else if (pts === 3) cls = "points-3";
+else if (pts === 1) cls = "points-1";
+
+tdPts.innerHTML = `<span class="${cls}">${pts}</span>`;
+            } else {
+                tdPts.textContent = "—";
+            }
+        }
+
+        tr.appendChild(tdPred);
+        tr.appendChild(tdRes);
+        tr.appendChild(tdPts);
+
+        const tdStatus = document.createElement("td");
+        tdStatus.innerHTML = `<span class="status-badge ${statusClass}">${statusText}</span>`;
+        tr.appendChild(tdStatus);
+
+        tbody.appendChild(tr);
+    });
+}
+
+
+// =========================
+// RENDEROWANIE DRZEWKA (BRACKET)
+// =========================
+
+function renderBracket() {
+    const container = document.getElementById("bracket");
+    container.innerHTML = "";
+
+    const roundsOrder = ["1/16", "1/8", "1/4", "1/2", "Finał"];
+
+    roundsOrder.forEach(round => {
+        const col = document.createElement("div");
+        col.className = "bracket-round";
+
+        const title = document.createElement("div");
+        title.className = "bracket-title";
+        title.textContent = round;
+        col.appendChild(title);
+
+        const matchesInRound = knockoutMatches.filter(m => m.round === round);
+
+        matchesInRound.forEach(m => {
+            const box = document.createElement("div");
+            box.className = "bracket-match";
+
+            const winner = getWinner(m);
+
+            box.innerHTML = `
+    <div class="bracket-team ${winner && winner.team === m.homeTeam ? "bracket-winner" : ""}">
+        <span>
+            <img class="team-flag"
+                 src="https://flagcdn.com/20x15/${m.homeCode || "xx"}.png">
+            ${m.homeTeam || "—"}
+        </span>
+        <span>${m.result ? m.result.home : ""}</span>
+    </div>
+
+    <div class="bracket-team ${winner && winner.team === m.awayTeam ? "bracket-winner" : ""}">
+        <span>
+            <img class="team-flag"
+                 src="https://flagcdn.com/20x15/${m.awayCode || "xx"}.png">
+            ${m.awayTeam || "—"}
+        </span>
+        <span>${m.result ? m.result.away : ""}</span>
+    </div>
+`;
+
+            col.appendChild(box);
+        });
+
+        container.appendChild(col);
+    });
+}
+// =========================
+// RANKING
+// =========================
+
+function calculateUserRanking() {
+    return users.map(user => {
+        let total = 0;
+        let exact = 0;
+        let outcome = 0;
+
+        const preds = dataStore.predictions[user.id] || {};
+
+        // Mecze grupowe
+        matches.forEach(m => {
+            const p = preds[m.id];
+            const r = dataStore.results[m.id];
+
+            if (!p || !r) return;
+            if (p.home == null || p.away == null) return;
+
+            const pts = calculatePoints(p, r);
+            total += pts;
+
+            if (pts === 3) exact++;
+            if (pts === 1) outcome++;
+        });
+
+        // Faza pucharowa
+        knockoutMatches.forEach(m => {
+            const p = preds[`KO_${m.id}`];
+            const r = m.result;
+
+            if (!p || !r) return;
+            if (p.home == null || p.away == null) return;
+
+            const pts = calculatePoints(p, r);
+            total += pts;
+
+            if (pts === 3) exact++;
+            if (pts === 1) outcome++;
+        });
+
+        return { user, total, exact, outcome };
+    }).sort((a, b) => {
+        if (b.total !== a.total) return b.total - a.total;
+        if (b.exact !== a.exact) return b.exact - a.exact;
+        if (b.outcome !== a.outcome) return b.outcome - a.outcome;
+        return a.user.name.localeCompare(b.user.name);
+    });
+}
+
+function renderRanking() {
+    const tbody = document.getElementById("rankingBody");
+    tbody.innerHTML = "";
+
+    const ranking = calculateUserRanking();
+
+    ranking.forEach((row, i) => {
+        const tr = document.createElement("tr");
+
+        // TOP 3 – klasy wierszy
+        if (i === 0) tr.classList.add("rank-1");
+        else if (i === 1) tr.classList.add("rank-2");
+        else if (i === 2) tr.classList.add("rank-3");
+
+        // MEDALE
+        let medal = "";
+        if (i === 0) medal = "🥇";
+        else if (i === 1) medal = "🥈";
+        else if (i === 2) medal = "🥉";
+
+        tr.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${medal ? `<span class="medal">${medal}</span>` : ""}${row.user.name}</td>
+            <td>${row.total}</td>
+            <td>${row.exact}</td>
+            <td>${row.outcome}</td>
+        `;
+
+        tbody.appendChild(tr);
+    });
+}
+
+
+
+// =========================
+// PANEL ADMINA — LOGOWANIE
+// =========================
+
+const adminLoginToggle = document.getElementById("adminLoginToggle");
+const adminLoginBox = document.getElementById("adminLoginBox");
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const adminLoginError = document.getElementById("adminLoginError");
+
+adminLoginToggle.addEventListener("click", () => {
+    adminLoginBox.style.display = adminLoginBox.style.display === "none" ? "block" : "none";
+});
+
+adminLoginBtn.addEventListener("click", () => {
+    const login = document.getElementById("adminLoginInput").value.trim();
+    const pass = document.getElementById("adminPasswordInput").value.trim();
+
+    if (login === ADMIN_LOGIN && pass === ADMIN_PASSWORD) {
+        isAdminLogged = true;
+        adminLoginBox.style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        renderMatches();
+        renderKnockout();
+        renderBracket();
+    } else {
+        adminLoginError.style.display = "block";
+    }
+});
+// WYLOGOWANIE ADMINA
+document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+    isAdminLogged = false;
+
+    // Ukrycie panelu admina
+    document.getElementById("adminPanel").style.display = "none";
+
+    // Ukrycie okna logowania admina (jeśli było otwarte)
+    document.getElementById("adminLoginBox").style.display = "none";
+
+    // Wyczyść pola logowania admina
+    document.getElementById("adminLoginInput").value = "";
+    document.getElementById("adminPasswordInput").value = "";
+
+    alert("Administrator został wylogowany.");
+});
+
+// =========================
+// PANEL ADMINA — LISTA MECZÓW GRUPOWYCH
+// =========================
+
+const adminMatchSelect = document.getElementById("adminMatchSelect");
+const adminHomeScore = document.getElementById("adminHomeScore");
+const adminAwayScore = document.getElementById("adminAwayScore");
+const adminSaveResult = document.getElementById("adminSaveResult");
+
+function renderAdminMatchList() {
+    adminMatchSelect.innerHTML = "";
+    matches.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `#${m.id} — ${m.homeTeam} vs ${m.awayTeam}`;
+        adminMatchSelect.appendChild(opt);
+    });
+}
+
+// =========================
+// ADMIN — ZAPISYWANIE WYNIKÓW GRUPOWYCH
+// =========================
+
+adminSaveResult.addEventListener("click", () => {
+    const id = parseInt(adminMatchSelect.value);
+    const h = adminHomeScore.value === "" ? null : parseInt(adminHomeScore.value);
+    const a = adminAwayScore.value === "" ? null : parseInt(adminAwayScore.value);
+
+    if (h == null || a == null) {
+        alert("Podaj poprawny wynik.");
+        return;
+    }
+
+    dataStore.results[id] = { home: h, away: a };
+    saveData();
+
+    adminHomeScore.value = "";
+    adminAwayScore.value = "";
+
+    renderMatches();
+    renderRanking();
+});
+
+// =========================
+// ADMIN — DODAWANIE MECZÓW FAZY PUCHAROWEJ
+// =========================
+
+document.getElementById("koAddMatch").addEventListener("click", () => {
+    const round = document.getElementById("koRoundSelect").value;
+    const dateRaw = document.getElementById("koDate").value;
+    const date = dateRaw ? dateRaw.replace("T", " ") : "";
+
+    const homeTeam = document.getElementById("koHomeTeam").value.trim();
+    const homeCode = document.getElementById("koHomeCode").value.trim().toLowerCase();
+
+    const awayTeam = document.getElementById("koAwayTeam").value.trim();
+    const awayCode = document.getElementById("koAwayCode").value.trim().toLowerCase();
+
+    const h = document.getElementById("koHomeScore").value;
+    const a = document.getElementById("koAwayScore").value;
+
+    if (!date || !homeTeam || !awayTeam || !homeCode || !awayCode) {
+        alert("Uzupełnij wszystkie pola meczu.");
+        return;
+    }
+
+    const match = {
+        id: knockoutMatches.length + 1,
+        round,
+        date,
+        homeTeam,
+        homeCode,
+        awayTeam,
+        awayCode,
+        result: (h !== "" && a !== "") ? { home: parseInt(h), away: parseInt(a) } : null
+    };
+
+    knockoutMatches.push(match);
+    saveData();
+
+    document.getElementById("koHomeTeam").value = "";
+    document.getElementById("koHomeCode").value = "";
+    document.getElementById("koAwayTeam").value = "";
+    document.getElementById("koAwayCode").value = "";
+    document.getElementById("koHomeScore").value = "";
+    document.getElementById("koAwayScore").value = "";
+
+    propagateWinners();
+    renderKnockout();
+    renderBracket();
+});
+
+// =========================
+// AUTOMATYCZNE PRZENOSZENIE ZWYCIĘZCÓW
+// =========================
+
+function propagateWinners() {
+    const rounds = {
+        "1/16": knockoutMatches.filter(m => m.round === "1/16"),
+        "1/8":  knockoutMatches.filter(m => m.round === "1/8"),
+        "1/4":  knockoutMatches.filter(m => m.round === "1/4"),
+        "1/2":  knockoutMatches.filter(m => m.round === "1/2"),
+        "Finał": knockoutMatches.filter(m => m.round === "Finał")
+    };
+
+    ["1/16", "1/8", "1/4", "1/2"].forEach(round => {
+        const nextRound = knockoutStructure[round].next;
+        if (!nextRound) return;
+
+        const current = rounds[round];
+        let next = rounds[nextRound];
+
+        // Tworzenie pustych meczów kolejnej rundy
+        if (next.length === 0) {
+            const count = knockoutStructure[nextRound].size / 2;
+            for (let i = 0; i < count; i++) {
+                knockoutMatches.push({
+                    id: knockoutMatches.length + 1,
+                    round: nextRound,
+                    date: "",
+                    homeTeam: "",
+                    homeCode: "",
+                    awayTeam: "",
+                    awayCode: "",
+                    result: null
+                });
+            }
+        }
+
+        next = knockoutMatches.filter(m => m.round === nextRound);
+
+        // Przenoszenie zwycięzców
+        for (let i = 0; i < current.length; i += 2) {
+            const m1 = current[i];
+            const m2 = current[i + 1];
+
+            const w1 = getWinner(m1);
+            const w2 = getWinner(m2);
+
+            const targetMatch = next[Math.floor(i / 2)];
+            if (!targetMatch) continue;
+
+            if (w1) {
+                targetMatch.homeTeam = w1.team;
+                targetMatch.homeCode = w1.code;
+            }
+
+            if (w2) {
+                targetMatch.awayTeam = w2.team;
+                targetMatch.awayCode = w2.code;
+            }
+        }
+    });
+
+    saveData();
+    renderKnockout();
+    renderBracket();
+}
+// =========================
+// ROZWIJANIE / ZWIJANIE FAZY PUCHAROWEJ
+// =========================
+
+const toggleKO = document.getElementById("toggleKO");
+const koSection = document.getElementById("koSection");
+
+toggleKO.addEventListener("click", () => {
+    const isHidden = koSection.classList.toggle("collapsed");
+    toggleKO.textContent = isHidden ? "Faza pucharowa ▲" : "Faza pucharowa ▼";
+});
+
+// =========================
+// ROZWIJANIE / ZWIJANIE BRACKETU
+// =========================
+
+const toggleBracket = document.getElementById("toggleBracket");
+const bracketSection = document.getElementById("bracketSection");
+
+toggleBracket.addEventListener("click", () => {
+    const isHidden = bracketSection.classList.toggle("collapsed");
+    toggleBracket.textContent = isHidden ? "Drzewko turniejowe ▲" : "Drzewko turniejowe ▼";
+});
+// =========================
+// INICJALIZACJA APLIKACJI
+// =========================
+
+// Załadowanie listy meczów do panelu admina
+renderAdminMatchList();
+
+// Lista użytkowników do podglądu
+renderUserViewList();
+
+// Render meczów grupowych
+renderMatches();
+
+// Render fazy pucharowej
+renderKnockout();
+
+// Render drzewka turniejowego
+renderBracket();
+
+// Ranking użytkowników
+renderRanking();
+
+// Automatyczne przeniesienie zwycięzców KO (jeśli są wyniki)
+propagateWinners();
+</script>
+</body>
+</html>
